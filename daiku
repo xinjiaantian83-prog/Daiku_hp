@@ -1,0 +1,1155 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DAIKU｜大工・リフォーム・店舗改修</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@400;500;700&family=Noto+Sans+JP:wght@300;400;500;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+<style>
+/* =============================================
+   DESIGN TOKENS
+   コンセプト：職人の現場ノート
+   - 紙白 × スミ × 錆び鉄アクセント
+   ============================================= */
+:root {
+  --paper:      #f8f5f0;
+  --paper-dk:   #ede8df;
+  --ink:        #1c1916;
+  --ink-lt:     #4a443c;
+  --ink-muted:  #7a7268;
+  --rust:       #8c4a2f;
+  --rust-lt:    #b05e3a;
+  --rust-pale:  #f0e0d6;
+  --border:     #d4cdc3;
+  --border-dk:  #a89f94;
+  --white:      #ffffff;
+  --line-green: #06c755;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; font-size: 16px; }
+
+body {
+  font-family: 'Noto Sans JP', sans-serif;
+  background: var(--paper);
+  color: var(--ink);
+  line-height: 1.8;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* =============================================
+   TYPOGRAPHY
+   ============================================= */
+.mincho { font-family: 'Shippori Mincho', serif; }
+.mono   { font-family: 'DM Mono', monospace; }
+
+h1, h2, h3 { font-family: 'Shippori Mincho', serif; font-weight: 700; line-height: 1.4; }
+
+.label {
+  font-family: 'DM Mono', monospace;
+  font-size: 10px;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+  color: var(--rust);
+  display: block;
+  margin-bottom: 10px;
+}
+
+/* =============================================
+   LAYOUT
+   ============================================= */
+.container {
+  max-width: 680px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+section { padding: 72px 0; }
+
+.divider-rule {
+  border: none;
+  border-top: 1px solid var(--border);
+  margin: 0;
+}
+
+/* =============================================
+   HEADER
+   ============================================= */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(248,245,240,.95);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--border);
+}
+.header-inner {
+  max-width: 680px;
+  margin: 0 auto;
+  padding: 0 20px;
+  height: 56px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.site-logo {
+  font-family: 'DM Mono', monospace;
+  font-size: 20px;
+  font-weight: 500;
+  letter-spacing: .12em;
+  color: var(--ink);
+  text-decoration: none;
+}
+.site-logo span {
+  font-family: 'Noto Sans JP', sans-serif;
+  font-size: 9px;
+  font-weight: 300;
+  color: var(--ink-muted);
+  letter-spacing: .08em;
+  display: block;
+  line-height: 1;
+  margin-top: 1px;
+}
+.header-tel {
+  font-family: 'DM Mono', monospace;
+  font-size: 13px;
+  color: var(--rust);
+  text-decoration: none;
+  letter-spacing: .06em;
+  border-bottom: 1px solid var(--rust);
+  padding-bottom: 1px;
+}
+
+/* =============================================
+   HERO
+   ============================================= */
+.hero {
+  background: var(--ink);
+  min-height: 92svh;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  position: relative;
+  overflow: hidden;
+  padding: 0 0 56px;
+}
+
+/* ★★★ 写真差し替えポイント [1/5] ★★★
+   .hero-photo の background を
+   background: url('施工写真.jpg') center/cover no-repeat;
+   に変更し、opacity を 0.35〜0.45 に調整してください
+   推奨：現場・作業中の写真（横長、暗めが合います）
+*/
+.hero-photo {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, #2d2520 0%, #1c1916 50%, #0f0d0a 100%);
+  opacity: 1;
+}
+/* 写真なし時の代替テクスチャ */
+.hero-texture {
+  position: absolute;
+  inset: 0;
+  background-image:
+    repeating-linear-gradient(
+      0deg,
+      transparent,
+      transparent 2px,
+      rgba(255,255,255,.012) 2px,
+      rgba(255,255,255,.012) 3px
+    ),
+    repeating-linear-gradient(
+      90deg,
+      transparent,
+      transparent 40px,
+      rgba(255,255,255,.008) 40px,
+      rgba(255,255,255,.008) 41px
+    );
+}
+.hero-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to top,
+    rgba(15,12,8,.96) 0%,
+    rgba(15,12,8,.6) 45%,
+    rgba(15,12,8,.2) 100%
+  );
+}
+
+/* 年数バッジ */
+.hero-years {
+  position: absolute;
+  top: 32px;
+  right: 20px;
+  border: 1px solid rgba(140,74,47,.5);
+  padding: 14px 18px;
+  text-align: center;
+  color: rgba(255,255,255,.85);
+  animation: fadein .6s .8s both;
+}
+.hero-years .num {
+  font-family: 'DM Mono', monospace;
+  font-size: 42px;
+  line-height: 1;
+  color: var(--rust-lt);
+  display: block;
+}
+.hero-years .unit {
+  font-size: 10px;
+  letter-spacing: .15em;
+  color: rgba(255,255,255,.5);
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+  padding: 0 20px;
+  max-width: 680px;
+  margin: 0 auto;
+  width: 100%;
+}
+.hero-label {
+  font-family: 'DM Mono', monospace;
+  font-size: 10px;
+  letter-spacing: .2em;
+  color: var(--rust-lt);
+  margin-bottom: 20px;
+  animation: fadein .5s .1s both;
+}
+.hero-h1 {
+  font-family: 'Shippori Mincho', serif;
+  font-size: clamp(30px, 8.5vw, 54px);
+  line-height: 1.35;
+  color: #fff;
+  margin-bottom: 24px;
+  animation: slidein .6s .25s both;
+}
+.hero-h1 em {
+  font-style: normal;
+  color: var(--rust-lt);
+  border-bottom: 2px solid var(--rust);
+  padding-bottom: 1px;
+}
+.hero-lead {
+  font-size: 14px;
+  font-weight: 300;
+  color: rgba(255,255,255,.6);
+  line-height: 2;
+  margin-bottom: 40px;
+  max-width: 480px;
+  animation: fadein .6s .4s both;
+}
+.hero-ctas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  animation: fadein .6s .55s both;
+}
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: .04em;
+  padding: 14px 24px;
+  transition: all .2s;
+  cursor: pointer;
+}
+.btn-rust {
+  background: var(--rust);
+  color: #fff;
+}
+.btn-rust:hover { background: var(--rust-lt); }
+.btn-outline {
+  border: 1px solid rgba(255,255,255,.3);
+  color: rgba(255,255,255,.75);
+}
+.btn-outline:hover {
+  border-color: rgba(255,255,255,.6);
+  color: #fff;
+}
+
+/* =============================================
+   EMPATHY（共感パート）
+   ============================================= */
+.empathy {
+  background: var(--paper-dk);
+  padding: 72px 0;
+  border-top: 3px solid var(--rust);
+}
+.empathy-lead {
+  font-family: 'Shippori Mincho', serif;
+  font-size: clamp(18px, 4.5vw, 26px);
+  line-height: 1.7;
+  color: var(--ink);
+  margin-bottom: 28px;
+}
+.empathy-body {
+  font-size: 14px;
+  color: var(--ink-lt);
+  line-height: 2.1;
+}
+.empathy-voice {
+  margin-top: 36px;
+  border-left: 3px solid var(--rust);
+  padding: 20px 20px 20px 24px;
+  background: rgba(140,74,47,.06);
+}
+.empathy-voice p {
+  font-family: 'Shippori Mincho', serif;
+  font-size: 15px;
+  color: var(--ink-lt);
+  line-height: 2;
+}
+.empathy-voice p + p { margin-top: 8px; }
+
+/* =============================================
+   REASONS（この人に頼む理由）
+   ============================================= */
+.reasons {
+  background: var(--paper);
+  padding: 72px 0;
+}
+.section-head {
+  margin-bottom: 48px;
+}
+.section-head h2 {
+  font-size: clamp(22px, 5.5vw, 34px);
+  color: var(--ink);
+  margin-bottom: 16px;
+}
+.section-head p {
+  font-size: 14px;
+  color: var(--ink-muted);
+  line-height: 1.9;
+}
+
+.reason-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+.reason-item {
+  display: flex;
+  gap: 0;
+  border-top: 1px solid var(--border);
+  padding: 28px 0;
+}
+.reason-item:last-child { border-bottom: 1px solid var(--border); }
+.reason-num {
+  font-family: 'DM Mono', monospace;
+  font-size: 11px;
+  color: var(--rust);
+  letter-spacing: .1em;
+  min-width: 44px;
+  padding-top: 4px;
+  flex-shrink: 0;
+}
+.reason-body h3 {
+  font-size: 17px;
+  color: var(--ink);
+  margin-bottom: 10px;
+  line-height: 1.5;
+}
+.reason-body p {
+  font-size: 13px;
+  color: var(--ink-lt);
+  line-height: 2;
+}
+
+/* =============================================
+   PHOTO STRIP（施工写真帯）
+   ============================================= */
+/* ★★★ 写真差し替えポイント [2/5] ★★★
+   .photo-grid 内の各 .photo-cell の中に
+   <img src="施工写真.jpg" alt="施工例"> を追加してください
+   - cell-lg: メイン写真（完成イメージ・横長）
+   - cell-sm1: 作業中の写真
+   - cell-sm2: 細部・仕上がり写真
+*/
+.photo-strip {
+  background: var(--ink);
+  overflow: hidden;
+}
+.photo-grid {
+  display: grid;
+  grid-template-columns: 3fr 2fr;
+  grid-template-rows: 200px 200px;
+  gap: 2px;
+}
+.photo-cell {
+  background: #2a2420;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  color: rgba(255,255,255,.2);
+  font-size: 11px;
+  letter-spacing: .12em;
+  overflow: hidden;
+  position: relative;
+}
+.photo-cell img {
+  width: 100%; height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.photo-cell.cell-lg {
+  grid-row: 1 / 3;
+}
+.photo-cell-icon {
+  font-size: 28px;
+  opacity: .3;
+}
+.photo-cell-label {
+  font-family: 'DM Mono', monospace;
+  font-size: 9px;
+  letter-spacing: .15em;
+  text-align: center;
+  line-height: 1.6;
+}
+
+/* =============================================
+   SERVICES（対応できること）
+   ============================================= */
+.services {
+  background: var(--paper);
+  padding: 72px 0;
+}
+.service-grid {
+  margin-top: 40px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.service-row {
+  display: flex;
+  align-items: stretch;
+  gap: 0;
+  background: var(--paper-dk);
+  border: 1px solid var(--border);
+  transition: border-color .2s;
+}
+.service-row:hover {
+  border-color: var(--rust);
+}
+.service-row + .service-row { margin-top: 2px; }
+.service-mark {
+  background: var(--ink);
+  color: var(--paper);
+  width: 44px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+}
+.service-content {
+  padding: 18px 20px;
+  flex: 1;
+}
+.service-content h3 {
+  font-family: 'Shippori Mincho', serif;
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--ink);
+  margin-bottom: 5px;
+}
+.service-content p {
+  font-size: 12px;
+  color: var(--ink-muted);
+  line-height: 1.85;
+}
+.service-consult {
+  background: var(--rust-pale);
+  border: 1px solid rgba(140,74,47,.3);
+  padding: 20px 20px 20px 16px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 16px;
+  font-size: 13px;
+  color: var(--rust);
+}
+
+/* =============================================
+   STANCE（スタンス）
+   ============================================= */
+.stance {
+  background: var(--ink);
+  padding: 72px 0;
+  color: var(--paper);
+}
+.stance-inner { position: relative; }
+.stance-deco {
+  font-family: 'DM Mono', monospace;
+  font-size: 100px;
+  color: rgba(255,255,255,.03);
+  position: absolute;
+  top: -20px;
+  right: -10px;
+  line-height: 1;
+  letter-spacing: -.03em;
+  pointer-events: none;
+  user-select: none;
+}
+.stance .label { color: var(--rust-lt); }
+.stance h2 {
+  font-size: clamp(22px, 5.5vw, 34px);
+  color: #fff;
+  margin-bottom: 32px;
+}
+.stance-text {
+  font-size: 14px;
+  color: rgba(248,245,240,.65);
+  line-height: 2.2;
+  max-width: 560px;
+}
+.stance-text p + p { margin-top: 20px; }
+.stance-text strong {
+  color: rgba(248,245,240,.9);
+  font-weight: 500;
+}
+
+/* ★★★ 写真差し替えポイント [3/5] ★★★
+   .stance-photo に職人の作業風景・横顔・道具の写真を入れると
+   よりリアリティが増します。
+   <img src="作業風景.jpg" alt="作業中"> を追加してください
+*/
+.stance-photo {
+  margin-top: 48px;
+  height: 240px;
+  background: #2a2420;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: rgba(255,255,255,.15);
+  font-family: 'DM Mono', monospace;
+  font-size: 10px;
+  letter-spacing: .2em;
+  overflow: hidden;
+}
+.stance-photo img {
+  width: 100%; height: 100%;
+  object-fit: cover;
+}
+
+/* =============================================
+   PROFILE（プロフィール）
+   ============================================= */
+.profile-section {
+  background: var(--paper-dk);
+  padding: 72px 0;
+  border-top: 1px solid var(--border);
+}
+.profile-card {
+  display: flex;
+  gap: 28px;
+  align-items: flex-start;
+}
+@media (max-width: 520px) {
+  .profile-card { flex-direction: column; }
+}
+
+/* ★★★ 写真差し替えポイント [4/5] ★★★
+   .profile-photo の div を削除し、
+   <img src="顔写真または上半身写真.jpg" alt="職人の顔写真">
+   を .profile-photo に直接入れてください
+   推奨：作業服・現場での自然な表情の写真
+*/
+.profile-photo {
+  flex-shrink: 0;
+  width: 120px;
+  height: 140px;
+  background: var(--border);
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 6px;
+  color: var(--ink-muted);
+  font-size: 10px;
+  letter-spacing: .08em;
+}
+.profile-photo img {
+  width: 100%; height: 100%;
+  object-fit: cover;
+}
+.profile-photo-icon { font-size: 36px; opacity: .3; }
+.profile-body {}
+.profile-name {
+  font-family: 'DM Mono', monospace;
+  font-size: 18px;
+  letter-spacing: .12em;
+  color: var(--ink);
+  margin-bottom: 2px;
+}
+.profile-sub {
+  font-size: 11px;
+  color: var(--ink-muted);
+  letter-spacing: .08em;
+  margin-bottom: 18px;
+}
+.profile-desc {
+  font-size: 13px;
+  color: var(--ink-lt);
+  line-height: 2.1;
+}
+.profile-tags {
+  margin-top: 16px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.tag {
+  font-family: 'DM Mono', monospace;
+  font-size: 9px;
+  letter-spacing: .08em;
+  padding: 4px 10px;
+  border: 1px solid var(--border-dk);
+  color: var(--ink-muted);
+}
+
+/* =============================================
+   CONTACT
+   ============================================= */
+.contact {
+  background: var(--paper);
+  padding: 72px 0;
+  border-top: 1px solid var(--border);
+}
+.contact h2 {
+  font-size: clamp(22px, 5.5vw, 32px);
+  margin-bottom: 14px;
+}
+.contact-lead {
+  font-size: 14px;
+  color: var(--ink-muted);
+  line-height: 2;
+  margin-bottom: 40px;
+  max-width: 480px;
+}
+.contact-note {
+  background: var(--paper-dk);
+  border: 1px solid var(--border);
+  padding: 16px 20px;
+  font-size: 13px;
+  color: var(--ink-lt);
+  line-height: 1.9;
+  margin-bottom: 32px;
+}
+.contact-note strong { color: var(--rust); font-weight: 500; }
+
+.contact-buttons {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.btn-contact-tel {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  background: var(--ink);
+  color: var(--paper);
+  text-decoration: none;
+  padding: 22px 24px;
+  transition: background .2s;
+}
+.btn-contact-tel:hover { background: #2d2520; }
+.btn-contact-tel .tel-icon { font-size: 22px; }
+.btn-contact-tel .tel-body {}
+.btn-contact-tel .tel-label {
+  font-size: 10px;
+  letter-spacing: .15em;
+  color: rgba(248,245,240,.5);
+  margin-bottom: 2px;
+}
+.btn-contact-tel .tel-num {
+  font-family: 'DM Mono', monospace;
+  font-size: 26px;
+  letter-spacing: .06em;
+  line-height: 1;
+}
+
+/* ★★★ 連絡先差し替えポイント [5/5] ★★★
+   .btn-contact-tel の href="tel:XXXXXXXXXX" を実際の電話番号に
+   .btn-contact-line の href を実際のLINE公式アカウントURLに変更してください
+*/
+.btn-contact-line {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  background: var(--line-green);
+  color: #fff;
+  text-decoration: none;
+  padding: 22px 24px;
+  transition: opacity .2s;
+}
+.btn-contact-line:hover { opacity: .88; }
+.btn-contact-line .line-icon { font-size: 24px; }
+.btn-contact-line .line-body {}
+.btn-contact-line .line-label {
+  font-size: 10px;
+  letter-spacing: .15em;
+  color: rgba(255,255,255,.7);
+  margin-bottom: 2px;
+}
+.btn-contact-line .line-text {
+  font-size: 17px;
+  font-weight: 700;
+}
+
+.contact-hours {
+  margin-top: 24px;
+  font-size: 11px;
+  color: var(--ink-muted);
+  letter-spacing: .06em;
+  line-height: 1.9;
+}
+
+/* =============================================
+   FOOTER
+   ============================================= */
+footer {
+  background: var(--ink);
+  color: rgba(248,245,240,.35);
+  padding: 36px 20px;
+  text-align: center;
+}
+.footer-logo {
+  font-family: 'DM Mono', monospace;
+  font-size: 16px;
+  letter-spacing: .2em;
+  color: rgba(248,245,240,.5);
+  margin-bottom: 6px;
+}
+.footer-sub {
+  font-size: 10px;
+  letter-spacing: .1em;
+  margin-bottom: 20px;
+}
+.footer-copy {
+  font-size: 10px;
+  letter-spacing: .05em;
+}
+
+/* =============================================
+   ANIMATIONS
+   ============================================= */
+@keyframes fadein {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+@keyframes slidein {
+  from { opacity: 0; transform: translateY(16px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* Scroll reveal */
+.js-reveal {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity .65s ease, transform .65s ease;
+}
+.js-reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
+.js-reveal-delay-1 { transition-delay: .1s; }
+.js-reveal-delay-2 { transition-delay: .2s; }
+.js-reveal-delay-3 { transition-delay: .3s; }
+
+/* =============================================
+   RESPONSIVE
+   ============================================= */
+@media (max-width: 480px) {
+  .hero-years { display: none; }
+  .photo-grid {
+    grid-template-columns: 1fr;
+    grid-template-rows: 220px 160px 160px;
+  }
+  .photo-cell.cell-lg { grid-row: 1; }
+}
+</style>
+</head>
+<body>
+
+<!-- ═══════════════════════════════════════
+     HEADER
+════════════════════════════════════════ -->
+<header class="site-header">
+  <div class="header-inner">
+    <a class="site-logo" href="#">
+      DAIKU
+      <span>大工・リフォーム・店舗改修</span>
+    </a>
+    <!-- ★ 連絡先差し替え：電話番号を変更してください -->
+    <a class="header-tel" href="tel:0000000000">000-0000-0000</a>
+  </div>
+</header>
+
+
+<!-- ═══════════════════════════════════════
+     HERO
+     ★★★ 写真差し替えポイント [1/5] ★★★
+     .hero-photo に施工写真を背景として設定してください
+     推奨：現場・作業中の写真（暗め加工で合います）
+════════════════════════════════════════ -->
+<section class="hero">
+  <div class="hero-photo">
+    <!-- 写真なし時の仮テクスチャ -->
+    <div class="hero-texture"></div>
+  </div>
+  <div class="hero-overlay"></div>
+
+  <div class="hero-years">
+    <span class="num">30</span>
+    <span class="unit">YEARS</span>
+  </div>
+
+  <div class="hero-content container">
+    <p class="hero-label">DAIKU — Craftsman Direct</p>
+    <h1 class="hero-h1">
+      腕のある職人に、<br>
+      <em>直接</em>頼める。
+    </h1>
+    <p class="hero-lead">
+      リフォームや店舗改修を考えているなら、<br>
+      まず一度、直接話を聞かせてください。<br>
+      大工30年。下請けも長かったですが、<br>
+      今は直接ご依頼いただける方を増やしたいと思っています。
+    </p>
+    <div class="hero-ctas">
+      <a class="btn btn-rust" href="#contact">📞 まずは相談だけでもOK</a>
+      <a class="btn btn-outline" href="#services">▼ 対応できる工事を見る</a>
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════
+     EMPATHY（共感パート）
+════════════════════════════════════════ -->
+<section class="empathy">
+  <div class="container">
+    <span class="label js-reveal">あなたの「困った」、聞かせてください</span>
+    <p class="empathy-lead js-reveal">
+      「どこに頼めばいいか、<br>
+      正直よく分からない」<br>
+      という方へ。
+    </p>
+    <p class="empathy-body js-reveal">
+      リフォームや修繕を考えたとき、多くの方が最初に感じるのは「どこに連絡すればいいんだろう」という戸惑いだと思います。<br><br>
+      大手のリフォーム会社に電話すると営業がくる。ネットで探しても怪しいかどうか分からない。知り合いに聞いても紹介してもらえる人がいない。<br><br>
+      そういうときに「腕のある職人に、直接相談できる窓口」があったらいいな、と思いませんか。
+    </p>
+
+    <div class="empathy-voice js-reveal">
+      <p>「業者に頼むと中間マージンがかかるのが気になる」</p>
+      <p>「下請けに丸投げじゃなく、ちゃんとした人に来てほしい」</p>
+      <p>「小さな修繕でも、ちゃんと対応してくれるか不安」</p>
+    </div>
+  </div>
+</section>
+
+<hr class="divider-rule">
+
+
+<!-- ═══════════════════════════════════════
+     REASONS（この人に頼む理由）
+════════════════════════════════════════ -->
+<section class="reasons" id="reasons">
+  <div class="container">
+    <div class="section-head">
+      <span class="label js-reveal">Why DAIKU</span>
+      <h2 class="js-reveal">なぜDAIKUに<br>頼む人が増えているのか</h2>
+      <p class="js-reveal">
+        営業トークは得意じゃないので、<br>
+        ありのまま書きます。
+      </p>
+    </div>
+
+    <ul class="reason-list">
+      <li class="reason-item js-reveal">
+        <span class="reason-num">— 01</span>
+        <div class="reason-body">
+          <h3>30年、現場で仕事してきた</h3>
+          <p>棟梁として、職人として、いろんな現場を経験してきました。大東建託などのメーカー案件も長く手がけており、品質基準はそれなりに厳しい世界で生きてきました。だから「ちゃんとやる」は当たり前のことです。</p>
+        </div>
+      </li>
+      <li class="reason-item js-reveal">
+        <span class="reason-num">— 02</span>
+        <div class="reason-body">
+          <h3>大工だけじゃなく、各業種と繋がっている</h3>
+          <p>電気・水道・クロス・左官・板金など、長年の付き合いがある職人仲間がいます。「ここは電気屋が必要だな」という判断も現場でできるし、ワンストップで動けるのは直接依頼ならではの強みです。</p>
+        </div>
+      </li>
+      <li class="reason-item js-reveal">
+        <span class="reason-num">— 03</span>
+        <div class="reason-body">
+          <h3>余分な中間コストがかからない</h3>
+          <p>元請けを通さない分、その分の費用はかかりません。同じ工事内容でも、直接依頼のほうがリーズナブルになるケースが多いです。その差額をどこに使うかは、あなたが決めてください。</p>
+        </div>
+      </li>
+      <li class="reason-item js-reveal">
+        <span class="reason-num">— 04</span>
+        <div class="reason-body">
+          <h3>話が早い。現場で判断できる</h3>
+          <p>「ちょっと見てほしい」に対して、すぐ動けます。大手だとコールセンター→現地調査→見積もり→工事、と時間がかかりますが、直接だとその場で「こうしましょう」と言えることも多いです。</p>
+        </div>
+      </li>
+    </ul>
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════
+     PHOTO STRIP
+     ★★★ 写真差し替えポイント [2/5] ★★★
+     各セルに施工写真を入れてください：
+     - cell-lg：メイン施工写真（完成後の写真推奨）
+     - cell-sm（上）：作業中の写真
+     - cell-sm（下）：細部・素材感の写真
+════════════════════════════════════════ -->
+<div class="photo-strip">
+  <div class="photo-grid">
+    <div class="photo-cell cell-lg">
+      <!-- ここに <img src="施工写真メイン.jpg" alt="施工例"> を追加 -->
+      <span class="photo-cell-icon">🏠</span>
+      <span class="photo-cell-label">PHOTO 01<br>完成写真・メイン</span>
+    </div>
+    <div class="photo-cell">
+      <!-- ここに <img src="施工写真2.jpg" alt="作業中"> を追加 -->
+      <span class="photo-cell-icon">🔨</span>
+      <span class="photo-cell-label">PHOTO 02<br>作業風景</span>
+    </div>
+    <div class="photo-cell">
+      <!-- ここに <img src="施工写真3.jpg" alt="仕上がり"> を追加 -->
+      <span class="photo-cell-icon">🪵</span>
+      <span class="photo-cell-label">PHOTO 03<br>仕上がり・素材感</span>
+    </div>
+  </div>
+</div>
+
+
+<!-- ═══════════════════════════════════════
+     SERVICES（対応できること）
+════════════════════════════════════════ -->
+<section class="services" id="services">
+  <div class="container">
+    <div class="section-head">
+      <span class="label js-reveal">Services</span>
+      <h2 class="js-reveal">対応できる工事</h2>
+      <p class="js-reveal">「こんな工事は頼めるの？」は、まず聞いてみてください。</p>
+    </div>
+
+    <div class="service-grid js-reveal">
+      <div class="service-row">
+        <div class="service-mark">🏪</div>
+        <div class="service-content">
+          <h3>店舗改修・内装工事</h3>
+          <p>カフェ、飲食店、美容室など。開業前のリニューアルから、老朽化した部分の改修まで対応しています。</p>
+        </div>
+      </div>
+
+      <div class="service-row">
+        <div class="service-mark">🏠</div>
+        <div class="service-content">
+          <h3>住宅リフォーム全般</h3>
+          <p>キッチン・トイレ・浴室・床・壁・間取り変更など。「どこから手をつければいい？」という相談も歓迎です。</p>
+        </div>
+      </div>
+
+      <div class="service-row">
+        <div class="service-mark">🔩</div>
+        <div class="service-content">
+          <h3>修繕・部分補修</h3>
+          <p>「ここだけ直したい」という小規模な依頼もちゃんと対応します。放置しておくと大事になるケースもあるので、早めに相談してください。</p>
+        </div>
+      </div>
+
+      <div class="service-row">
+        <div class="service-mark">🪵</div>
+        <div class="service-content">
+          <h3>木工事・造作・建具</h3>
+          <p>棚・カウンター・収納・建具など、大工仕事の本分。オーダーメイドの造作もご相談ください。</p>
+        </div>
+      </div>
+
+      <div class="service-row">
+        <div class="service-mark">📋</div>
+        <div class="service-content">
+          <h3>賃貸・物件オーナーの修繕</h3>
+          <p>退去後の原状回復や、空室期間中のリフォームも対応しています。スピード感を持って動きます。</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="service-consult js-reveal">
+      <span>💬</span>
+      <span>上記以外でも、「これは頼めるのかな」と思ったらまず聞いてみてください。対応できないときはできないと正直に伝えます。</span>
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════
+     STANCE（スタンス）
+     ★★★ 写真差し替えポイント [3/5] ★★★
+     .stance-photo に作業中・道具・現場の写真を
+     <img src="xxx.jpg"> で入れてください
+════════════════════════════════════════ -->
+<section class="stance" id="about">
+  <div class="container">
+    <div class="stance-inner">
+      <div class="stance-deco">30</div>
+      <span class="label js-reveal">My Stance</span>
+      <h2 class="js-reveal">正直に書きます</h2>
+      <div class="stance-text js-reveal">
+        <p>
+          長いこと下請けとして仕事してきました。大きな現場、小さな現場、いろんな元請けのもとで働いてきた。それはそれで得られたものが多かったし、後悔はしていません。
+        </p>
+        <p>
+          ただ、<strong>「自分のお客さんを持ちたい」</strong>という気持ちが年々強くなっていきました。どこかの会社の下請けとしてではなく、「DAIKUさんにお願いしたい」と言ってくれる人のために働きたい。そういう思いでこのページを作りました。
+        </p>
+        <p>
+          売り込みはしません。無理に工事を勧めることもしません。<strong>現場を見て、正直な見解を伝える。</strong>それだけです。「思ったより大げさな工事にならなかった」という話のほうが、長くお付き合いできると思っています。
+        </p>
+      </div>
+
+      <!-- 写真エリア -->
+      <div class="stance-photo js-reveal">
+        <!-- ここに <img src="作業風景.jpg" alt="作業中の写真"> を追加 -->
+        <span style="font-family:'DM Mono',monospace;font-size:10px;letter-spacing:.2em;">PHOTO — 作業風景・現場写真</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════
+     PROFILE
+     ★★★ 写真差し替えポイント [4/5] ★★★
+     .profile-photo に顔写真・上半身写真を
+     <img src="顔写真.jpg" alt="職人"> で追加してください
+════════════════════════════════════════ -->
+<section class="profile-section" id="profile">
+  <div class="container">
+    <span class="label js-reveal">Profile</span>
+
+    <div class="profile-card js-reveal">
+      <div class="profile-photo">
+        <!-- ここに <img src="顔写真.jpg" alt="職人の写真"> を追加 -->
+        <span class="profile-photo-icon">👷</span>
+        <span style="font-size:9px;text-align:center;letter-spacing:.05em;">顔写真<br>（差し替え）</span>
+      </div>
+
+      <div class="profile-body">
+        <div class="profile-name">DAIKU</div>
+        <div class="profile-sub">大工・棟梁 ／ 経験30年</div>
+        <p class="profile-desc">
+          10代から大工の世界に入り、30年。大東建託などのメーカー案件を長年手がけてきました。最近は職人仲間と連携しながら、店舗改修やリフォームにも幅広く対応しています。<br><br>
+          難しいことは言いません。「何から相談すればいい？」でも大丈夫です。
+        </p>
+        <div class="profile-tags">
+          <span class="tag">大工歴30年</span>
+          <span class="tag">メーカー案件実績</span>
+          <span class="tag">店舗改修</span>
+          <span class="tag">住宅リフォーム</span>
+          <span class="tag">職人ネットワーク</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════
+     CONTACT
+     ★★★ 連絡先差し替えポイント [5/5] ★★★
+     電話番号・LINE URLを実際のものに変更してください
+════════════════════════════════════════ -->
+<section class="contact" id="contact">
+  <div class="container">
+    <span class="label js-reveal">Contact</span>
+    <h2 class="mincho js-reveal">まずは話だけでもOKです</h2>
+    <p class="contact-lead js-reveal">
+      「まだ検討段階だから」でも全然大丈夫です。<br>
+      現場に来てほしい、見積もりだけ欲しい、<br>
+      そういう段階からお気軽にどうぞ。
+    </p>
+
+    <div class="contact-note js-reveal">
+      <strong>営業・売り込みはしません。</strong><br>
+      現場を見て、正直にお伝えするだけです。「思ったより費用がかからなかった」という結果になることも多いです。
+    </div>
+
+    <div class="contact-buttons js-reveal">
+      <!-- ★ 電話番号を変更してください -->
+      <a class="btn-contact-tel" href="tel:0000000000">
+        <span class="tel-icon">📞</span>
+        <div class="tel-body">
+          <div class="tel-label">CALL — 電話で相談する</div>
+          <div class="tel-num">000-0000-0000</div>
+        </div>
+      </a>
+
+      <!-- ★ LINE URLを変更してください -->
+      <a class="btn-contact-line" href="https://lin.ee/XXXXXXX" target="_blank" rel="noopener">
+        <span class="line-icon">💬</span>
+        <div class="line-body">
+          <div class="line-label">LINE — メッセージで相談する</div>
+          <div class="line-text">LINEで気軽に相談</div>
+        </div>
+      </a>
+    </div>
+
+    <p class="contact-hours js-reveal">
+      受付時間：8:00〜19:00（土日も可）<br>
+      ※ 業者からの営業連絡はご遠慮ください
+    </p>
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════
+     FOOTER
+════════════════════════════════════════ -->
+<footer>
+  <div class="footer-logo">DAIKU</div>
+  <p class="footer-sub">大工・店舗改修・各種リフォーム・修繕</p>
+  <p class="footer-copy">© 2025 DAIKU All rights reserved.</p>
+</footer>
+
+
+<!-- ═══════════════════════════════════════
+     JavaScript（スクロールアニメーション）
+════════════════════════════════════════ -->
+<script>
+(function() {
+  const targets = document.querySelectorAll('.js-reveal');
+  if (!targets.length) return;
+
+  const observer = new IntersectionObserver(function(entries) {
+    entries.forEach(function(entry) {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('is-visible');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+
+  targets.forEach(function(el) { observer.observe(el); });
+})();
+</script>
+
+</body>
+</html>
